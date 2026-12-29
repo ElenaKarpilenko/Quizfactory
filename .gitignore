@@ -1,0 +1,31 @@
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Packages and signing keys
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+keystore.properties
+key.properties
+
+# Local files
+.DS_Store
+*.log
+.env
+
+/quiz.sqlite3*
+/online/__pycache__/
+*.jks
+*.keystore
