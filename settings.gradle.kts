@@ -14,6 +14,9 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") {
+            content { excludeGroupByRegex("androidx[.].*"); excludeGroupByRegex("com[.]android.*") }
+        }
         google()
         mavenCentral()
     }
@@ -21,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Quizfactory"
 include(":app")
+include(":shared")

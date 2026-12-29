@@ -1,4 +1,4 @@
-package com.example.quizfactory
+package com.example.quizfactory.domain
 
 internal data class Topic(val category: QuizCategory, val fact: String, val questions: List<QuizQuestion>)
 
