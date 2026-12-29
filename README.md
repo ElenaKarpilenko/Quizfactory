@@ -53,6 +53,17 @@ adb -s SERIAL reverse tcp:18766 tcp:18766
 
 Для генерации через GigaChat введите собственный ключ авторизации в приложении. В режиме прямого подключения тема передаётся в GigaChat. Для отладки через Mac предусмотрен скрипт `Запустить GigaChat.command`. Он использует отдельный порт 18765. Не добавляйте ключи в исходный код.
 
+## Архитектура клиента
+
+Android и Desktop JVM используют один интерфейс Compose Multiplatform в модуле Kotlin Multiplatform `shared`. Для запуска на компьютере выполните `./gradlew :shared:run`. По умолчанию Desktop обращается к игровому серверу по адресу `http://127.0.0.1:18766`. Адрес можно изменить через переменную окружения `QUIZ_SERVER`. Для GigaChat на компьютере нужен локальный Python-сервис на порту 18765.
+
+В [общем коде](shared/src/commonMain/kotlin/com/example/quizfactory) выделены следующие части.
+
+- `domain` содержит игровые модели, правила подсчёта прогресса и интерфейсы репозиториев.
+- `data` отвечает за хранение и сетевые запросы через Ktor. Форматы данных и преобразования вынесены в `data/dto`.
+- `presentation` содержит экраны, компоненты Decompose и состояние MVI. События игры обрабатывает `QuizReducer`, а локальных матчей — `reduceParty`.
+- `di/Graph.kt` собирает зависимости через Koin. Android использует движок OkHttp, Desktop — CIO.
+
 ## Код и тесты
 
 - [Android-клиент](app/src/main/java/com/example/quizfactory) — Kotlin и Jetpack Compose.
@@ -60,6 +71,7 @@ adb -s SERIAL reverse tcp:18766 tcp:18766
 - [Тесты](online/test_server.py) — запуск комнаты, проверка повторных ответов, рейтинг и доступ к резервным копиям.
 
 ```sh
+./gradlew :shared:desktopTest
 python3 -m unittest discover -s online -v
 ```
 
